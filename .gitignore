@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+catboost_info/
+data/
+models/
+artifacts/
+*.cbm
+*.parquet
+*.db
+.config_backup.yaml

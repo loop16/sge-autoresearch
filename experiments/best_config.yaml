@@ -1,0 +1,63 @@
+feature_policy:
+  source: elite_100_refined.txt
+  drop: []
+  interactions: []
+split:
+  train_end_year: 2019
+  val_start_year: 2020
+  val_end_year: 2022
+  test_start_year: 2023
+models:
+  regime:
+    target: next_model
+    task: multiclass
+    depth: 6
+    learning_rate: 0.10260217747726169
+    l2_leaf_reg: 16.630989155604237
+    iterations: 2300
+    class_weights:
+      UPSIDE: 1.0
+      DOWNSIDE: 1.0
+      INSIDE: 0.81
+      OUTSIDE: 1.62
+    score_weight: 0.3
+  break_high:
+    target: target_next_breaks_cur_high
+    task: binary
+    depth: 6
+    learning_rate: 0.03
+    l2_leaf_reg: 10
+    iterations: 1000
+    score_weight: 0.15
+  break_low:
+    target: target_next_breaks_cur_low
+    task: binary
+    depth: 6
+    learning_rate: 0.03
+    l2_leaf_reg: 10
+    iterations: 1000
+    score_weight: 0.15
+  range_size:
+    target: next_range_size
+    task: regression
+    depth: 7
+    learning_rate: 0.03
+    l2_leaf_reg: 15
+    iterations: 1500
+    score_weight: 0.15
+  high_level:
+    target: next_high_std
+    task: regression
+    depth: 7
+    learning_rate: 0.03
+    l2_leaf_reg: 15
+    iterations: 1500
+    score_weight: 0.125
+  low_level:
+    target: next_low_std
+    task: regression
+    depth: 7
+    learning_rate: 0.03
+    l2_leaf_reg: 15
+    iterations: 1500
+    score_weight: 0.125
