@@ -79,7 +79,15 @@ experiments/research_log.md        iteration log (hypothesis/result/decision)
 experiments/best_config.yaml       Iter 37 config
 experiments/best_score.txt         0.587581
 elite_100_refined.txt              98-feature whitelist
+
+dashboard/agentsmith_web.py        live signal viewer (TradingView Lightweight Charts)
 ```
+
+## Dashboard
+
+`dashboard/agentsmith_web.py` is the live signal viewer — a single Python file that runs a local HTTP server and renders 5-min ES candles plus next-session predictions in a TradingView Lightweight Charts UI. It's a snapshot from the production trading stack: data feed (tastytrade OAuth), live prediction engine, and HTML/JS rendering all in one file.
+
+It won't run standalone — it expects a tastytrade OAuth session (`TASTYTRADE_PROVIDER_SECRET`, `TASTYTRADE_REFRESH_TOKEN` env vars), a `live_tastytrade_terminal` module, and the trained CatBoost models on disk. Included here as a code reference, not a runnable demo.
 
 ## Reproducing
 
